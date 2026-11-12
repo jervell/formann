@@ -1,6 +1,7 @@
 ---
 name: review-issue
-description: Code review for the work that completed a single issue. Use when the maintainer wants to review one issue's implementation — phrased as "review #02", "review issue microsite-path-cleanup/02", "review the work on issue 02", or similar. Single-pass, decision-neutral — produces findings only, never mutates issue state, never commits, never posts comments.
+description: >-
+  Code review for the work that completed a single issue. Use when the maintainer wants to review one issue's implementation — phrased as "review #02", "review issue microsite-path-cleanup/02", "review the work on issue 02", or similar. Single-pass, decision-neutral — produces findings only, never mutates issue state, never commits, never posts comments.
 ---
 
 # Review issue
