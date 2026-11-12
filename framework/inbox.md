@@ -26,7 +26,7 @@ Example `.inbox.md`:
 
 ### Capture
 
-Append a bullet to `.inbox.md`. If the entry needs more space than one line, create `.inbox/<slug>.md` with the body and link the bullet to it.
+Append a bullet to `.inbox.md`. If the entry needs more space than one line, create `.inbox/<slug>.md` with the body and link the bullet to it. Then commit it, per [Committing inbox changes](#committing-inbox-changes).
 
 ### List
 
@@ -50,9 +50,14 @@ When an entry won't be done:
 
 ## Committing inbox changes
 
-**Capture does not auto-commit.** It's intentionally lightweight — append a bullet, save, get back to work. Leaving the inbox change uncommitted is fine; the maintainer folds it into the next commit at their discretion, or it gets carried along by the next inbox operation that does commit.
+**Every inbox operation commits**, capture included, straight away and on the branch you are on. A capture is done when its commit exists; nothing waits in the working tree for a later commit to pick up.
 
-**Promote and drop do commit**, because they touch other parts of the system (feature workspaces, `.out-of-scope/`) where a clean working tree matters. Subject line prefixed with `inbox:` so these commits can be filtered (`git log --grep '^inbox:' --invert-grep`).
+- The commit holds the inbox files the operation touched (`.inbox.md`, `.inbox/<slug>.md`) and nothing else. Other pending changes in the working tree stay out of it.
+- Subject line prefixed with `inbox:` so these commits can be filtered (`git log --grep '^inbox:' --invert-grep`).
+- No changelog entry. The inbox is the project's notes to itself, not something it ships.
+- The commit is the whole of it: no push, no merge.
+
+Promote and drop touch other parts of the system as well:
 
 - A promote that creates a feature workspace produces two commits: the workspace-setup commit (under the feature's branch) followed by an `inbox:` commit on the inbox-clearing change.
 - A drop that writes to `.out-of-scope/` combines both edits into one `inbox:` commit.
