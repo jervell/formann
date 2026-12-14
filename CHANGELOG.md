@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - An inbox capture commits straight away, in an `inbox:` commit of its own with
   no changelog entry.
+- `/improve-codebase-architecture` scans the codebase's recent hot spots first
+  and presents its candidates as a visual HTML report, each with a strength.
 
 ### Fixed
 - AFK dispatches can no longer end their turn waiting on a background build: background Bash is disabled in the sandbox and foreground Bash may run for up to an hour.
